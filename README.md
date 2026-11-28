@@ -1,0 +1,55 @@
+# Aplikasi Reservasi Hotel (PHP OOP MVC)
+
+Proyek Ujian Akhir Semester (UAS) Mata Kuliah **Pemrograman Berorientasi Objek (PBO)** — Universitas Kristen Krida Wacana (UKRIDA).
+
+Aplikasi web **Sistem Informasi Reservasi Hotel** yang dibangun menggunakan **Native PHP Object-Oriented Programming (OOP)** dengan pola **MVC Sederhana** dan database **MySQL**.
+
+---
+
+## Anggota Kelompok (3 Orang)
+
+| No | Nama | NIM | Role / Modul Utama |
+|---|---|---|---|
+| 1 | *(Isi Nama Anggota 1)* | *(NIM)* | Core OOP, Database, Auth & Dashboard + Chart |
+| 2 | *(Isi Nama Anggota 2)* | *(NIM)* | Master Tipe Kamar, Kamar (+ Upload Foto), Search/Filter/Pagination |
+| 3 | *(Isi Nama Anggota 3)* | *(NIM)* | Manajemen Tamu, Transaksi Reservasi (Polymorphism Tarif), PDF/Email Simulation & API |
+
+---
+
+## Konsep OOP yang Diterapkan
+
+- **Class & Object**: `≥ 8 class` terpisah pada `src/Core`, `src/Models`, `src/Controllers`, `src/Services`, `src/Contracts`, dan `src/Exceptions`.
+- **Encapsulation**: Properti `private` / `protected` dengan getter, setter, dan validasi internal.
+- **Inheritance**: `BaseModel` → `User`, `RoomType`, `Room`, `Guest`, `Reservation`, `EmailLog`; `BaseController` → seluruh Controller; `RoomRate` → `WeekdayRate`, `WeekendRate`.
+- **Polymorphism (Method Overriding)**: Override `validate()` pada model dan `calculate()` pada strategi tarif kamar.
+- **Abstraction**: `abstract class BaseModel`, `abstract class BaseController`, `abstract class RoomRate`, serta `interface ExportableInterface`.
+- **Constructor & Static Method**: `__construct()` untuk dependency/state objek; `Database::getInstance()`, `Session::get()`, `Validator::sanitize()`.
+- **Namespace & Exception Handling**: PSR-4 style namespace (`App\...`) dengan `try-catch` (`PDOException` & `AppException`).
+
+---
+
+## Fitur Sistem
+
+### Fitur Wajib
+- Authentication (Login, Logout, Session, Role Admin & Resepsionis)
+- Dashboard Ringkas & Statistik Okupansi
+- CRUD Lengkap (Tambah, Edit, Hapus, Detail) pada 4 entitas berelasi: **Tipe Kamar**, **Kamar**, **Tamu**, dan **Reservasi**
+
+### Fitur Tambahan & Bonus
+- Search, Filter, Sorting, dan Pagination
+- Upload Foto Kamar dengan validasi tipe & ukuran
+- Dashboard Chart (Chart.js)
+- Email Simulation Log (preview konfirmasi booking)
+- Export Invoice PDF & Laporan CSV
+- REST API Sederhana (`/api/rooms`, `/api/reservations`)
+- Docker Deployment (`Dockerfile` & `docker-compose.yml`)
+
+---
+
+## Cara Menjalankan Proyek
+
+*(Akan diperbarui seiring progres implementasi database dan aplikasi.)*
+
+1. Salin `config/config.example.php` menjadi `config/config.php` dan sesuaikan koneksi MySQL.
+2. Import file SQL dari folder `database/` ke MySQL / phpMyAdmin.
+3. Jalankan melalui XAMPP/Laragon (arah ke folder `public/`) atau gunakan Docker.

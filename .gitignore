@@ -1,0 +1,17 @@
+# Konfigurasi lokal (jangan commit kredensial asli)
+/config/config.php
+/.env
+
+# Dependency (jika memakai Composer untuk Dompdf)
+/vendor/
+
+# File upload user saat testing lokal
+/public/uploads/rooms/*
+!/public/uploads/rooms/.gitkeep
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
