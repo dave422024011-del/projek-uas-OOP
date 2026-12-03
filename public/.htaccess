@@ -1,0 +1,10 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Jika file atau folder fisik ada (css, js, uploads), layani langsung
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # Arahkan semua request lain ke Front Controller index.php
+    RewriteRule ^ index.php [L,QSA]
+</IfModule>
