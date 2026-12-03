@@ -60,7 +60,7 @@
             </div>
 
             <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">
-                <i class="bi bi-box-arrow-in-right me-1"></i> Masuk ke Sistem
+                <i class="bi bi-box-arrow-in-right me-1"></i> Masuk
             </button>
         </form>
 
