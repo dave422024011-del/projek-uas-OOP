@@ -141,11 +141,11 @@ CREATE INDEX `idx_guests_identity` ON `guests`(`identity_number`);
 -- =====================================================
 
 -- User Admin & Resepsionis
--- Password: admin123 dan resepsionis123 (di-hash dengan password_hash)
+-- Password default untuk kedua akun: password (di-hash dengan bcrypt/password_hash)
 INSERT INTO `users` (`username`, `password`, `full_name`, `role`) VALUES
 ('admin', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Administrator', 'admin'),
 ('resepsionis', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Staff Resepsionis', 'resepsionis');
--- NOTE: Hash di atas adalah placeholder. Gunakan PHP password_hash('admin123', PASSWORD_DEFAULT) untuk hash sebenarnya.
+-- Anda dapat mengganti password lewat PHP: password_hash('password_baru', PASSWORD_DEFAULT)
 
 -- Tipe Kamar
 INSERT INTO `room_types` (`name`, `base_price`, `capacity`, `description`) VALUES
