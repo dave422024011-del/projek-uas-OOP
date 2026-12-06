@@ -27,12 +27,15 @@
 
             <?php if (!empty($authUser)): ?>
             <div class="d-flex align-items-center gap-3">
-                <div class="text-end d-none d-sm-block">
+                <a href="<?= htmlspecialchars($baseUrl) ?>/auth/profile" class="text-decoration-none text-end d-none d-sm-block" title="Profil Saya">
                     <div class="fw-semibold small text-dark"><?= htmlspecialchars($authUser['full_name']) ?></div>
                     <span class="badge bg-primary-subtle text-primary text-uppercase" style="font-size: 0.7rem;">
                         <?= htmlspecialchars($authUser['role']) ?>
                     </span>
-                </div>
+                </a>
+                <a href="<?= htmlspecialchars($baseUrl) ?>/auth/profile" class="btn btn-outline-secondary btn-sm d-sm-none" title="Profil Saya">
+                    <i class="bi bi-person-circle"></i>
+                </a>
                 <a href="<?= htmlspecialchars($baseUrl) ?>/auth/logout" class="btn btn-outline-danger btn-sm">
                     <i class="bi bi-box-arrow-right"></i> <span class="d-none d-sm-inline">Logout</span>
                 </a>

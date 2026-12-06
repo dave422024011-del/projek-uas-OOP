@@ -82,10 +82,13 @@ $router = new Router($config['base_url']);
 $router->get('/',          'DashboardController', 'index');
 $router->get('/dashboard', 'DashboardController', 'index');
 
-// --- Auth (Login / Logout) ---
-$router->get('/auth/login',   'AuthController', 'loginForm');
-$router->post('/auth/login',  'AuthController', 'login');
-$router->get('/auth/logout',  'AuthController', 'logout');
+// --- Auth (Login / Logout / Profile) ---
+$router->get('/auth/login',            'AuthController', 'loginForm');
+$router->post('/auth/login',           'AuthController', 'login');
+$router->get('/auth/logout',           'AuthController', 'logout');
+$router->get('/auth/profile',          'AuthController', 'profile');
+$router->post('/auth/profile/update',  'AuthController', 'updateProfile');
+$router->post('/auth/change-password', 'AuthController', 'changePassword');
 
 // --- Tipe Kamar (Room Types) ---
 $router->get('/room-types',              'RoomTypeController', 'index');

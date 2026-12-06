@@ -111,4 +111,63 @@ class User extends BaseModel
         $data['password'] = password_hash($data['password'], PASSWORD_DEFAULT);
         return $this->create($data);
     }
+
+    /**
+     * Memperbarui nama lengkap user.
+     *
+     * @param int $id
+     * @param string $fullName
+     * @return bool
+     * @throws AppException
+     */
+    public function updateProfile(int $id, string $fullName): bool
+    {
+        $validator = new Validator();
+        $validator
+            ->required('full_name', $fullName, 'Nama Lengkap')
+            ->minLength('full_name', $fullName, 3, 'Nama Lengkap')
+            ->maxLength('full_name', $fullName, 100, 'Nama Lengkap');
+
+        if ($validator->fails()) {
+            throw new AppException($validator->firstError() ?? 'Nama lengkap tidak valid.', 'auth');
+        }
+
+        $this->db->query(
+            "UPDATE `{$this->table}` SET `full_name` = ? WHERE `{$this->primaryKey}` = ?",
+            [$fullName, $id]
+        );
+        return true;
+    }
+
+    /**
+     * Mengganti password user dengan verifikasi password lama.
+     *
+     * @param int $id
+     * @param string $currentPassword
+     * @param string $newPassword
+     * @return bool
+     * @throws AppException
+     */
+    public function changePassword(int $id, string $currentPassword, string $newPassword): bool
+    {
+        $user = $this->findById($id);
+        if ($user === null) {
+            throw new AppException('Akun pengguna tidak ditemukan.', 'auth');
+        }
+
+        if (!password_verify($currentPassword, $user['password'])) {
+            throw new AppException('Password lama tidak sesuai.', 'auth');
+        }
+
+        if (strlen($newPassword) < 6) {
+            throw new AppException('Password baru minimal 6 karakter.', 'auth');
+        }
+
+        $hashed = password_hash($newPassword, PASSWORD_DEFAULT);
+        $this->db->query(
+            "UPDATE `{$this->table}` SET `password` = ? WHERE `{$this->primaryKey}` = ?",
+            [$hashed, $id]
+        );
+        return true;
+    }
 }
