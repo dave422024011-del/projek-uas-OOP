@@ -82,10 +82,22 @@ $router = new Router($config['base_url']);
 $router->get('/',          'DashboardController', 'index');
 $router->get('/dashboard', 'DashboardController', 'index');
 
-// --- Auth (Login / Logout) ---
-$router->get('/auth/login',   'AuthController', 'loginForm');
-$router->post('/auth/login',  'AuthController', 'login');
-$router->get('/auth/logout',  'AuthController', 'logout');
+// --- Auth (Login / Logout / Profile) ---
+$router->get('/auth/login',            'AuthController', 'loginForm');
+$router->post('/auth/login',           'AuthController', 'login');
+$router->get('/auth/logout',           'AuthController', 'logout');
+$router->get('/auth/profile',          'AuthController', 'profile');
+$router->post('/auth/profile/update',  'AuthController', 'updateProfile');
+$router->post('/auth/change-password', 'AuthController', 'changePassword');
+
+// --- Staff / Users (Khusus Admin) ---
+$router->get('/users',              'UserController', 'index');
+$router->get('/users/create',       'UserController', 'create');
+$router->post('/users/store',       'UserController', 'store');
+$router->get('/users/edit/{id}',    'UserController', 'edit');
+$router->post('/users/update/{id}', 'UserController', 'update');
+$router->get('/users/detail/{id}',  'UserController', 'detail');
+$router->post('/users/delete/{id}', 'UserController', 'destroy');
 
 // --- Tipe Kamar (Room Types) ---
 $router->get('/room-types',              'RoomTypeController', 'index');

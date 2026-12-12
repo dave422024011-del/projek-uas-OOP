@@ -93,4 +93,80 @@ class AuthController extends BaseController
         Session::setFlash('info', 'Anda telah logout dari sistem.');
         $this->redirect('/auth/login');
     }
+
+    /**
+     * Menampilkan halaman profil pengguna & form ganti password.
+     */
+    public function profile(): void
+    {
+        $this->requireLogin();
+
+        $userId = (int) Session::get('user_id');
+        $user = $this->userModel->findById($userId);
+
+        if ($user === null) {
+            Session::setFlash('danger', 'Data akun tidak ditemukan.');
+            $this->redirect('/dashboard');
+        }
+
+        unset($user['password']);
+
+        $this->view('auth/profile', [
+            'pageTitle'  => 'Profil Saya',
+            'activeMenu' => '',
+            'user'       => $user,
+            'summary'    => $this->userModel->getSummary($user),
+        ]);
+    }
+
+    /**
+     * Memproses pembaruan nama lengkap profil (POST).
+     */
+    public function updateProfile(): void
+    {
+        $this->requireLogin();
+
+        $userId   = (int) Session::get('user_id');
+        $fullName = $this->input('full_name');
+
+        try {
+            $this->userModel->updateProfile($userId, $fullName);
+            Session::set('full_name', $fullName);
+            Session::setFlash('success', 'Profil berhasil diperbarui.');
+        } catch (AppException $e) {
+            Session::setFlash('danger', $e->getMessage());
+        } catch (\Throwable $e) {
+            Session::setFlash('danger', 'Gagal memperbarui profil.');
+        }
+
+        $this->redirect('/auth/profile');
+    }
+
+    /**
+     * Memproses pergantian password pengguna (POST).
+     */
+    public function changePassword(): void
+    {
+        $this->requireLogin();
+
+        $userId          = (int) Session::get('user_id');
+        $currentPassword = $_POST['current_password'] ?? '';
+        $newPassword     = $_POST['new_password'] ?? '';
+        $confirmPassword = $_POST['confirm_password'] ?? '';
+
+        try {
+            if ($newPassword !== $confirmPassword) {
+                throw new AppException('Konfirmasi password baru tidak cocok.', 'auth');
+            }
+
+            $this->userModel->changePassword($userId, $currentPassword, $newPassword);
+            Session::setFlash('success', 'Password berhasil diubah.');
+        } catch (AppException $e) {
+            Session::setFlash('danger', $e->getMessage());
+        } catch (\Throwable $e) {
+            Session::setFlash('danger', 'Gagal mengubah password.');
+        }
+
+        $this->redirect('/auth/profile');
+    }
 }
