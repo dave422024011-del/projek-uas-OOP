@@ -90,6 +90,15 @@ $router->get('/auth/profile',          'AuthController', 'profile');
 $router->post('/auth/profile/update',  'AuthController', 'updateProfile');
 $router->post('/auth/change-password', 'AuthController', 'changePassword');
 
+// --- Staff / Users (Khusus Admin) ---
+$router->get('/users',              'UserController', 'index');
+$router->get('/users/create',       'UserController', 'create');
+$router->post('/users/store',       'UserController', 'store');
+$router->get('/users/edit/{id}',    'UserController', 'edit');
+$router->post('/users/update/{id}', 'UserController', 'update');
+$router->get('/users/detail/{id}',  'UserController', 'detail');
+$router->post('/users/delete/{id}', 'UserController', 'destroy');
+
 // --- Tipe Kamar (Room Types) ---
 $router->get('/room-types',              'RoomTypeController', 'index');
 $router->get('/room-types/create',       'RoomTypeController', 'create');

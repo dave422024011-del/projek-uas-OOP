@@ -46,6 +46,17 @@ $currentMenu = $activeMenu ?? '';
                 <i class="bi bi-envelope-paper me-2"></i> Log Email Simulasi
             </a>
         </li>
+
+        <?php if (($authUser['role'] ?? '') === 'admin'): ?>
+        <li class="px-3 mt-3 mb-1 text-uppercase text-secondary" style="font-size: 0.72rem; letter-spacing: 0.08em;">
+            Administrasi
+        </li>
+        <li class="nav-item">
+            <a class="nav-link <?= $currentMenu === 'users' ? 'active' : '' ?>" href="<?= htmlspecialchars($baseUrl) ?>/users">
+                <i class="bi bi-person-badge me-2"></i> Kelola Staff
+            </a>
+        </li>
+        <?php endif; ?>
     </ul>
 
     <div class="p-3 border-top border-secondary border-opacity-25 small text-secondary">
