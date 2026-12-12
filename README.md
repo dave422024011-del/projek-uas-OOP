@@ -10,9 +10,9 @@ Aplikasi web **Sistem Informasi Reservasi Hotel** yang dibangun menggunakan **Na
 
 | No | Nama | NIM | Role / Modul Utama |
 |---|---|---|---|
-| 1 | *(Isi Nama Anggota 1)* | *(NIM)* | Core OOP, Database, Auth & Dashboard + Chart |
-| 2 | *(Isi Nama Anggota 2)* | *(NIM)* | Master Tipe Kamar, Kamar (+ Upload Foto), Search/Filter/Pagination |
-| 3 | *(Isi Nama Anggota 3)* | *(NIM)* | Manajemen Tamu, Transaksi Reservasi (Polymorphism Tarif), PDF/Email Simulation & API |
+| 1 | Dave Milano | 422024011 | Core OOP, Database, Auth & Dashboard + Chart |
+| 2 | raiden Varelino Halim | 422024009 | Master Tipe Kamar, Kamar (+ Upload Foto), Search/Filter/Pagination |
+| 3 | Glory Melianna Simanjuntak | 422024021 | Manajemen Tamu, Transaksi Reservasi (Polymorphism Tarif), PDF/Email Simulation & API |
 
 ---
 
