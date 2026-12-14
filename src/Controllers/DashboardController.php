@@ -49,4 +49,15 @@ class DashboardController extends BaseController
             'todayCheckIns'      => $todayCheckIns,
         ]);
     }
+
+    /**
+     * Endpoint JSON untuk real-time notification polling di navbar.
+     */
+    public function notifications(): void
+    {
+        $this->json([
+            'status' => 'success',
+            'data'   => $this->dashboardService->getNotifications(),
+        ]);
+    }
 }

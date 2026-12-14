@@ -85,8 +85,9 @@ Session::start();
 $router = new Router($config['base_url']);
 
 // --- Halaman Utama ---
-$router->get('/',          'DashboardController', 'index');
-$router->get('/dashboard', 'DashboardController', 'index');
+$router->get('/',                        'DashboardController', 'index');
+$router->get('/dashboard',               'DashboardController', 'index');
+$router->get('/dashboard/notifications', 'DashboardController', 'notifications');
 
 // --- Auth (Login / Logout / Profile) ---
 $router->get('/auth/login',            'AuthController', 'loginForm');

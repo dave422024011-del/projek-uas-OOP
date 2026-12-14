@@ -214,4 +214,97 @@ class DashboardService
             return [];
         }
     }
+
+    /**
+     * Mengambil ringkasan notifikasi real-time untuk navbar bell.
+     *
+     * @return array{total_count:int, items:array, updated_at:string}
+     */
+    public function getNotifications(): array
+    {
+        $items      = [];
+        $totalCount = 0;
+
+        try {
+            // 1. Reservasi berstatus pending yang perlu dikonfirmasi
+            $pendingCount = (int) ($this->db->query(
+                "SELECT COUNT(*) AS total FROM reservations WHERE status = 'pending'"
+            )->fetch()['total'] ?? 0);
+
+            if ($pendingCount > 0) {
+                $totalCount += $pendingCount;
+                $items[] = [
+                    'type'     => 'warning',
+                    'icon'     => 'bi-hourglass-split',
+                    'title'    => "{$pendingCount} Reservasi Pending",
+                    'subtitle' => 'Menunggu konfirmasi petugas',
+                    'url'      => '/reservations?status=pending',
+                    'count'    => $pendingCount,
+                ];
+            }
+
+            // 2. Tamu yang dijadwalkan check-in hari ini (status confirmed)
+            $checkinCount = (int) ($this->db->query(
+                "SELECT COUNT(*) AS total FROM reservations
+                 WHERE check_in_date = CURDATE() AND status = 'confirmed'"
+            )->fetch()['total'] ?? 0);
+
+            if ($checkinCount > 0) {
+                $totalCount += $checkinCount;
+                $items[] = [
+                    'type'     => 'info',
+                    'icon'     => 'bi-box-arrow-in-right',
+                    'title'    => "{$checkinCount} Check-in Hari Ini",
+                    'subtitle' => 'Tamu terkonfirmasi siap check-in',
+                    'url'      => '/reservations?status=confirmed',
+                    'count'    => $checkinCount,
+                ];
+            }
+
+            // 3. Kamar yang jatuh tempo check-out hari ini atau lewat
+            $checkoutCount = (int) ($this->db->query(
+                "SELECT COUNT(*) AS total FROM reservations
+                 WHERE check_out_date <= CURDATE() AND status = 'checked_in'"
+            )->fetch()['total'] ?? 0);
+
+            if ($checkoutCount > 0) {
+                $totalCount += $checkoutCount;
+                $items[] = [
+                    'type'     => 'primary',
+                    'icon'     => 'bi-box-arrow-right',
+                    'title'    => "{$checkoutCount} Jatuh Tempo Check-out",
+                    'subtitle' => 'Perlu proses check-out tamu',
+                    'url'      => '/reservations?status=checked_in',
+                    'count'    => $checkoutCount,
+                ];
+            }
+
+            // 4. Kamar sedang maintenance
+            $maintRooms = $this->db->query(
+                "SELECT room_number FROM rooms WHERE status = 'maintenance' ORDER BY room_number ASC"
+            )->fetchAll();
+
+            if (!empty($maintRooms)) {
+                $maintCount  = count($maintRooms);
+                $roomNumbers = implode(', ', array_column($maintRooms, 'room_number'));
+                $totalCount += $maintCount;
+                $items[] = [
+                    'type'     => 'danger',
+                    'icon'     => 'bi-tools',
+                    'title'    => "{$maintCount} Kamar Maintenance",
+                    'subtitle' => "Kamar: {$roomNumbers}",
+                    'url'      => '/rooms',
+                    'count'    => $maintCount,
+                ];
+            }
+        } catch (\PDOException $e) {
+            // Kembalikan list kosong jika query gagal
+        }
+
+        return [
+            'total_count' => $totalCount,
+            'items'       => $items,
+            'updated_at'  => date('H:i:s'),
+        ];
+    }
 }
