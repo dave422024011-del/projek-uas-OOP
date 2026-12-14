@@ -69,7 +69,7 @@ class Router
 
         // Cek route dengan parameter (misal: /rooms/edit/{id})
         foreach ($this->routes[$requestMethod] ?? [] as $routePath => $routeInfo) {
-            $pattern = preg_replace('/\{([a-zA-Z_]+)\}/', '([0-9]+)', $routePath);
+            $pattern = preg_replace('/\{([a-zA-Z_]+)\}/', '([^/]+)', $routePath);
             $pattern = '#^' . $pattern . '$#';
 
             if (preg_match($pattern, $requestUri, $matches)) {
