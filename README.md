@@ -48,8 +48,21 @@ Aplikasi web **Sistem Informasi Reservasi Hotel** yang dibangun menggunakan **Na
 
 ## Cara Menjalankan Proyek
 
-*(Akan diperbarui seiring progres implementasi database dan aplikasi.)*
+### Opsi 1 — Lokal (WAMP / XAMPP / Laragon)
+1. Salin `config/config.example.php` menjadi `config/config.php` dan sesuaikan koneksi MySQL serta `base_url`.
+2. Aktifkan `rewrite_module` pada Apache dan arahkan server ke folder proyek.
+3. Import [database/hotel_reservation.sql](database/hotel_reservation.sql) melalui phpMyAdmin.
+4. Buka `http://localhost/projek-uas-OOP/public` dan login dengan akun demo:
+   - Admin: `admin` / `password`
+   - Resepsionis: `resepsionis` / `password`
 
-1. Salin `config/config.example.php` menjadi `config/config.php` dan sesuaikan koneksi MySQL.
-2. Import file SQL dari folder `database/` ke MySQL / phpMyAdmin.
-3. Jalankan melalui XAMPP/Laragon (arah ke folder `public/`) atau gunakan Docker.
+### Opsi 2 — Docker Deployment
+1. Pastikan Docker Desktop berjalan, lalu jalankan dari root folder proyek:
+   ```bash
+   docker compose up -d --build
+   ```
+2. Database MySQL akan otomatis di-import dari `database/hotel_reservation.sql`.
+3. Akses layanan:
+   - **Aplikasi Web:** `http://localhost:8080`
+   - **phpMyAdmin:** `http://localhost:8081` (server: `db`, user: `hotel_user`, pass: `hotel_pass`)
+4. Untuk menghentikan container: `docker compose down`

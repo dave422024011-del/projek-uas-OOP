@@ -31,7 +31,7 @@ abstract class BaseModel
      */
     public function __construct()
     {
-        $config = require __DIR__ . '/../../config/config.php';
+        $config = Config::load();
         $this->db = Database::getInstance($config['db']);
     }
 
