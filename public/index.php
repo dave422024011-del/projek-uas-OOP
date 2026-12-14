@@ -43,6 +43,12 @@ spl_autoload_register(function (string $className) {
     }
 });
 
+// Autoload Composer (opsional) — dipakai jika Dompdf dipasang untuk invoice PDF
+$composerAutoload = __DIR__ . '/../vendor/autoload.php';
+if (file_exists($composerAutoload)) {
+    require $composerAutoload;
+}
+
 // ============================================================
 // 3. MUAT KONFIGURASI
 // ============================================================
@@ -128,12 +134,14 @@ $router->post('/guests/delete/{id}', 'GuestController', 'destroy');
 
 // --- Reservasi (Reservations) ---
 $router->get('/reservations',                    'ReservationController', 'index');
+$router->get('/reservations/export',             'ReservationController', 'exportCsv');
 $router->get('/reservations/create',             'ReservationController', 'create');
 $router->post('/reservations/store',             'ReservationController', 'store');
 $router->get('/reservations/edit/{id}',          'ReservationController', 'edit');
 $router->post('/reservations/update/{id}',       'ReservationController', 'update');
 $router->get('/reservations/detail/{id}',        'ReservationController', 'detail');
 $router->post('/reservations/delete/{id}',       'ReservationController', 'destroy');
+$router->post('/reservations/confirm/{id}',      'ReservationController', 'confirm');
 $router->post('/reservations/check-in/{id}',     'ReservationController', 'checkIn');
 $router->post('/reservations/check-out/{id}',    'ReservationController', 'checkOut');
 $router->post('/reservations/cancel/{id}',       'ReservationController', 'cancel');
@@ -145,6 +153,7 @@ $router->get('/email-logs', 'ReservationController', 'emailLogs');
 // --- REST API Sederhana (Bonus) ---
 $router->get('/api/rooms',                'ApiController', 'rooms');
 $router->get('/api/reservations/{code}',  'ApiController', 'reservationByCode');
+$router->get('/api/quote',                'ApiController', 'quote');
 
 // ============================================================
 // 7. DISPATCH (Jalankan Router)
