@@ -27,6 +27,34 @@
 
             <?php if (!empty($authUser)): ?>
             <div class="d-flex align-items-center gap-3">
+                <!-- Real-time Notification Bell -->
+                <div class="dropdown" id="notificationWrapper"
+                     data-notifications-url="<?= htmlspecialchars($baseUrl) ?>/dashboard/notifications"
+                     data-base-url="<?= htmlspecialchars($baseUrl) ?>">
+                    <button class="btn btn-outline-secondary btn-sm position-relative" type="button"
+                            id="notifBellBtn" data-bs-toggle="dropdown" data-bs-auto-close="outside"
+                            aria-expanded="false" aria-label="Notifikasi">
+                        <i class="bi bi-bell"></i>
+                        <span id="notifBadge"
+                              class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none"
+                              style="font-size: 0.65rem;">0</span>
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-end shadow border-0 p-0" style="width: 320px;">
+                        <div class="px-3 py-2 border-bottom d-flex justify-content-between align-items-center bg-light">
+                            <span class="fw-semibold small"><i class="bi bi-bell-fill text-primary me-1"></i> Notifikasi</span>
+                            <div class="d-flex align-items-center gap-2">
+                                <small class="text-muted" id="notifUpdatedAt" style="font-size: 0.72rem;">--:--:--</small>
+                                <button type="button" class="btn btn-link btn-sm p-0 text-secondary" id="notifRefreshBtn" title="Muat ulang">
+                                    <i class="bi bi-arrow-clockwise"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="notifList" class="list-group list-group-flush" style="max-height: 280px; overflow-y: auto;">
+                            <div class="text-center text-muted small py-3">Memuat notifikasi...</div>
+                        </div>
+                    </div>
+                </div>
+
                 <a href="<?= htmlspecialchars($baseUrl) ?>/auth/profile" class="text-decoration-none text-end d-none d-sm-block" title="Profil Saya">
                     <div class="fw-semibold small text-dark"><?= htmlspecialchars($authUser['full_name']) ?></div>
                     <span class="badge bg-primary-subtle text-primary text-uppercase" style="font-size: 0.7rem;">
