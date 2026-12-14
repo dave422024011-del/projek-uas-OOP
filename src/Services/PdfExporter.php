@@ -33,7 +33,8 @@ class PdfExporter implements ExportableInterface
         $html = $this->render($data);
 
         if ($usePdfLib) {
-            $dompdf = new \Dompdf\Dompdf(['defaultFont' => 'DejaVu Sans']);
+            $dompdfClass = '\\Dompdf\\Dompdf';
+            $dompdf = new $dompdfClass(['defaultFont' => 'DejaVu Sans']);
             $dompdf->loadHtml($html);
             $dompdf->setPaper('A4', 'portrait');
             $dompdf->render();
