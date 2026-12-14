@@ -11,8 +11,8 @@ use App\Services\Text;
  * Class ApiController
  *
  * REST API sederhana (respons JSON).
- *   GET /api/rooms                          -> daftar kamar (publik); ?check_in=&check_out= untuk filter ketersediaan
- *   GET /api/reservations/{kode_booking}    -> detail reservasi (wajib login)
+ *   GET /api/rooms                             -> daftar kamar (publik); ?check_in=&check_out= untuk filter ketersediaan
+ *   GET /api/reservations/{kode_booking}       -> detail reservasi (wajib login)
  *   GET /api/quote?room_id=&check_in=&check_out= -> estimasi harga (wajib login)
  * Menerapkan: Inheritance, Exception Handling, HTTP status code.
  */
@@ -28,13 +28,15 @@ class ApiController extends BaseController
 
     public function rooms(): void
     {
-        $in  = (string) $this->queryParam('check_in', '');
-        $out = (string) $this->queryParam('check_out', '');
+        $in    = (string) $this->queryParam('check_in', '');
+        $out   = (string) $this->queryParam('check_out', '');
+        $rooms = [];
 
         try {
             if ($in !== '' || $out !== '') {
                 if ($in === '' || $out === '' || $out <= $in) {
                     $this->error('Parameter check_in & check_out wajib diisi (YYYY-MM-DD) dan check_out harus setelah check_in.', 422);
+                    return;
                 }
                 $rooms = $this->reservationModel->getAvailableRooms($in, $out);
             } else {
@@ -42,6 +44,7 @@ class ApiController extends BaseController
             }
         } catch (\Throwable $e) {
             $this->error('Terjadi kesalahan pada server.', 500);
+            return;
         }
 
         $data = array_map(fn(array $r) => [
@@ -65,6 +68,7 @@ class ApiController extends BaseController
         $res = $this->reservationModel->findDetailByCode(strtoupper(trim($code)));
         if ($res === null) {
             $this->error('Reservasi dengan kode tersebut tidak ditemukan.', 404);
+            return;
         }
 
         $this->json([
@@ -88,6 +92,7 @@ class ApiController extends BaseController
     public function quote(): void
     {
         $this->requireApiLogin();
+        $quote = [];
 
         try {
             $quote = $this->reservationModel->quote(
@@ -97,8 +102,10 @@ class ApiController extends BaseController
             );
         } catch (AppException $e) {
             $this->error($e->getMessage(), 422);
+            return;
         } catch (\Throwable $e) {
             $this->error('Terjadi kesalahan pada server.', 500);
+            return;
         }
 
         $this->json(['status' => 'success', 'data' => $quote]);
