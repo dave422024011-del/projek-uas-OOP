@@ -21,7 +21,7 @@ abstract class BaseController
      */
     public function __construct()
     {
-        $this->config  = require __DIR__ . '/../../config/config.php';
+        $this->config  = Config::load();
         $this->baseUrl = rtrim($this->config['base_url'], '/');
         Session::start();
     }

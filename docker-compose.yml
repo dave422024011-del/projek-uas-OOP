@@ -1,0 +1,58 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: hotelku-app
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html
+    environment:
+      DOCKER_ENV: "true"
+      APP_BASE_URL: "http://localhost:8080"
+      DB_HOST: "db"
+      DB_PORT: "3306"
+      DB_NAME: "hotel_reservation"
+      DB_USER: "hotel_user"
+      DB_PASS: "hotel_pass"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    image: mysql:8.0
+    container_name: hotelku-db
+    environment:
+      MYSQL_ROOT_PASSWORD: "root_password"
+      MYSQL_DATABASE: "hotel_reservation"
+      MYSQL_USER: "hotel_user"
+      MYSQL_PASSWORD: "hotel_pass"
+    ports:
+      - "3308:3306"
+    volumes:
+      - hotelku_db_data:/var/lib/mysql
+      - ./database/hotel_reservation.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot_password"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: hotelku-phpmyadmin
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: "db"
+      PMA_PORT: "3306"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  hotelku_db_data:

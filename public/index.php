@@ -52,21 +52,20 @@ if (file_exists($composerAutoload)) {
 // ============================================================
 // 3. MUAT KONFIGURASI
 // ============================================================
-$configFile = __DIR__ . '/../config/config.php';
-if (!file_exists($configFile)) {
-    die('<h2>File config/config.php tidak ditemukan.</h2>'
-      . '<p>Salin <code>config/config.example.php</code> menjadi <code>config/config.php</code> '
-      . 'dan sesuaikan pengaturan database Anda.</p>');
-}
+use App\Core\Config;
+use App\Core\Database;
+use App\Core\Router;
+use App\Core\Session;
 
-$config = require $configFile;
+try {
+    $config = Config::load();
+} catch (\RuntimeException $e) {
+    die('<h2>Konfigurasi Tidak Ditemukan</h2><p>' . $e->getMessage() . '</p>');
+}
 
 // ============================================================
 // 4. INISIALISASI DATABASE (Singleton)
 // ============================================================
-use App\Core\Database;
-use App\Core\Router;
-use App\Core\Session;
 
 try {
     Database::getInstance($config['db']);
