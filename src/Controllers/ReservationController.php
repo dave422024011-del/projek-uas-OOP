@@ -213,15 +213,20 @@ class ReservationController extends BaseController
 
     public function cancel(int|string $id): void
     {
-        $this->runAction((int) $id, 'cancel', 'Reservasi dibatalkan.', 'cancellation');
+        $this->runAction((int) $id, 'cancel', 'Reservasi dibatalkan.', 'cancellation', 'danger');
     }
 
-    private function runAction(int $id, string $method, string $successMessage, ?string $mailType = null): void
-    {
+    private function runAction(
+        int $id,
+        string $method,
+        string $successMessage,
+        ?string $mailType = null,
+        string $flashType = 'success'
+    ): void {
         try {
             $this->reservationModel->$method($id);
             $msg = $successMessage . ($mailType ? $this->sendMail($id, $mailType) : '');
-            Session::setFlash('success', $msg);
+            Session::setFlash($flashType, $msg);
         } catch (AppException $e) {
             Session::setFlash('danger', $e->getMessage());
         } catch (\Throwable $e) {
