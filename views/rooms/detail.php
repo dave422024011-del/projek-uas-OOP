@@ -84,9 +84,11 @@ $isAdmin = ($authUser['role'] ?? '') === 'admin';
                 </table>
 
                 <div class="d-flex flex-wrap gap-2 pt-2 border-top">
-                    <a href="<?= htmlspecialchars($baseUrl) ?>/rooms/edit/<?= (int) $room['id'] ?>" class="btn btn-warning btn-sm text-dark fw-semibold">
-                        <i class="bi bi-pencil me-1"></i> Edit Kamar
-                    </a>
+                    <?php if ($isAdmin): ?>
+                        <a href="<?= htmlspecialchars($baseUrl) ?>/rooms/edit/<?= (int) $room['id'] ?>" class="btn btn-warning btn-sm text-dark fw-semibold">
+                            <i class="bi bi-pencil me-1"></i> Edit Kamar
+                        </a>
+                    <?php endif; ?>
                     <?php if ($room['status'] !== 'maintenance'): ?>
                         <a href="<?= htmlspecialchars($baseUrl) ?>/reservations/create" class="btn btn-primary btn-sm">
                             <i class="bi bi-calendar-plus me-1"></i> Pesan Kamar

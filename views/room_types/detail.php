@@ -7,9 +7,11 @@
             <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
                 <h6 class="mb-0 fw-semibold"><i class="bi bi-tag me-2 text-info"></i>Detail Tipe Kamar</h6>
                 <div class="d-flex gap-2">
-                    <a href="<?= htmlspecialchars($baseUrl) ?>/room-types/edit/<?= (int) $roomType['id'] ?>" class="btn btn-sm btn-warning">
-                        <i class="bi bi-pencil me-1"></i> Edit
-                    </a>
+                    <?php if (($authUser['role'] ?? '') === 'admin'): ?>
+                        <a href="<?= htmlspecialchars($baseUrl) ?>/room-types/edit/<?= (int) $roomType['id'] ?>" class="btn btn-sm btn-warning">
+                            <i class="bi bi-pencil me-1"></i> Edit
+                        </a>
+                    <?php endif; ?>
                     <a href="<?= htmlspecialchars($baseUrl) ?>/room-types" class="btn btn-sm btn-outline-secondary">
                         <i class="bi bi-arrow-left me-1"></i> Kembali
                     </a>

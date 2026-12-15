@@ -26,9 +26,11 @@ $sortLink = function (string $col, string $label) use ($sortBy, $sortDir, $build
             <h6 class="mb-0 fw-semibold"><i class="bi bi-tags me-2 text-primary"></i>Daftar Tipe Kamar</h6>
             <small class="text-muted">Total: <?= $paginator->getTotalItems() ?> tipe kamar</small>
         </div>
+        <?php if (($authUser['role'] ?? '') === 'admin'): ?>
         <a href="<?= htmlspecialchars($baseUrl) ?>/room-types/create" class="btn btn-primary btn-sm">
             <i class="bi bi-plus-lg me-1"></i> Tambah Tipe Kamar
         </a>
+        <?php endif; ?>
     </div>
 
     <div class="card-body border-bottom bg-light bg-opacity-50">
@@ -82,10 +84,10 @@ $sortLink = function (string $col, string $label) use ($sortBy, $sortDir, $build
                                         <a href="<?= htmlspecialchars($baseUrl) ?>/room-types/detail/<?= (int) $rt['id'] ?>" class="btn btn-outline-info" title="Detail">
                                             <i class="bi bi-eye"></i>
                                         </a>
-                                        <a href="<?= htmlspecialchars($baseUrl) ?>/room-types/edit/<?= (int) $rt['id'] ?>" class="btn btn-outline-warning" title="Edit">
-                                            <i class="bi bi-pencil"></i>
-                                        </a>
                                         <?php if (($authUser['role'] ?? '') === 'admin'): ?>
+                                            <a href="<?= htmlspecialchars($baseUrl) ?>/room-types/edit/<?= (int) $rt['id'] ?>" class="btn btn-outline-warning" title="Edit">
+                                                <i class="bi bi-pencil"></i>
+                                            </a>
                                             <form action="<?= htmlspecialchars($baseUrl) ?>/room-types/delete/<?= (int) $rt['id'] ?>"
                                                   method="POST" class="d-inline"
                                                   data-confirm="Yakin ingin menghapus tipe kamar '<?= $e($rt['name']) ?>'?">

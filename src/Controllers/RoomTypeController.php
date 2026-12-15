@@ -53,6 +53,7 @@ class RoomTypeController extends BaseController
 
     public function create(): void
     {
+        $this->requireRole('admin');
         $this->view('room_types/create', [
             'pageTitle'  => 'Tambah Tipe Kamar',
             'activeMenu' => 'room_types',
@@ -62,6 +63,7 @@ class RoomTypeController extends BaseController
 
     public function store(): void
     {
+        $this->requireRole('admin');
         $data = $this->collectInput();
 
         try {
@@ -77,6 +79,7 @@ class RoomTypeController extends BaseController
 
     public function edit(int|string $id): void
     {
+        $this->requireRole('admin');
         $roomType = $this->findOrRedirect((int) $id);
 
         $this->view('room_types/edit', [
@@ -88,6 +91,7 @@ class RoomTypeController extends BaseController
 
     public function update(int|string $id): void
     {
+        $this->requireRole('admin');
         $roomTypeId = (int) $id;
         $data       = $this->collectInput();
 

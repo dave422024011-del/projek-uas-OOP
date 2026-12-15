@@ -37,9 +37,11 @@ $hasFilter = $keyword !== '' || $typeFilter !== '' || $status !== '';
             <h6 class="mb-0 fw-semibold"><i class="bi bi-door-open me-2 text-primary"></i>Daftar Kamar Hotel</h6>
             <small class="text-muted">Total: <?= $paginator->getTotalItems() ?> kamar</small>
         </div>
+        <?php if ($isAdmin): ?>
         <a href="<?= htmlspecialchars($baseUrl) ?>/rooms/create" class="btn btn-primary btn-sm">
             <i class="bi bi-plus-lg me-1"></i> Tambah Kamar
         </a>
+        <?php endif; ?>
     </div>
 
     <div class="card-body border-bottom bg-light bg-opacity-50">
@@ -139,11 +141,11 @@ $hasFilter = $keyword !== '' || $typeFilter !== '' || $status !== '';
                                            class="btn btn-outline-info" title="Detail">
                                             <i class="bi bi-eye"></i>
                                         </a>
-                                        <a href="<?= htmlspecialchars($baseUrl) ?>/rooms/edit/<?= (int) $rm['id'] ?>"
-                                           class="btn btn-outline-warning" title="Edit">
-                                            <i class="bi bi-pencil"></i>
-                                        </a>
                                         <?php if ($isAdmin): ?>
+                                            <a href="<?= htmlspecialchars($baseUrl) ?>/rooms/edit/<?= (int) $rm['id'] ?>"
+                                               class="btn btn-outline-warning" title="Edit">
+                                                <i class="bi bi-pencil"></i>
+                                            </a>
                                             <form action="<?= htmlspecialchars($baseUrl) ?>/rooms/delete/<?= (int) $rm['id'] ?>"
                                                   method="POST" class="d-inline"
                                                   data-confirm="Yakin ingin menghapus Kamar <?= $e($rm['room_number']) ?>?">
